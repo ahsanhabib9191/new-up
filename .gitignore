@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Replit specific
+.cache/
+.config/
+.local/
+.upm/
+replit.nix
+.replit
+
+# Attached assets (user uploads, generated images)
+attached_assets/
+
+# Temporary files
+*.tmp
+*.temp
+.next
+public/home/hero-video.mp4
+.git_backup
+hero-video.mp4

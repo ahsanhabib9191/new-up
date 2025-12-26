@@ -1,0 +1,358 @@
+/* Remove default margins from the editor container */
+:root {
+  --paraphrase-freeze-bg: #e3f2fd;
+  --paraphrase-freeze-color: #2196f3;
+  --paraphrase-protected-bg: #ffebee;
+  --paraphrase-protected-color: #f44336;
+  --paraphrase-frozen-phrase-bg: #e8f5e8;
+  --paraphrase-frozen-phrase-color: #4caf50;
+  --paraphrase-duplicate-bg: #fff3e0;
+  --paraphrase-duplicate-color: #ff9800;
+  --paraphrase-highlight-yellow-bg: #f9f4e2;
+  --paraphrase-highlight-sentence-bg: #faf5e5;
+  --paraphrase-active-sentence-bg: rgba(33, 150, 243, 0.1);
+  --paraphrase-sentence-hover-bg: rgba(33, 150, 243, 0.06);
+  --paraphrase-change-low: #e0e0e0;
+  --paraphrase-change-medium: #ffc107;
+  --paraphrase-change-high: #28a745;
+  --paraphrase-badge-bg: #f3f4f6;
+  --paraphrase-badge-color: #6b7280;
+  --paraphrase-unchanged-bg: rgba(156, 163, 175, 0.08);
+  --paraphrase-changed-bg: rgba(40, 167, 69, 0.08);
+}
+
+.dark {
+  --paraphrase-freeze-bg: rgba(56, 113, 193, 0.22);
+  --paraphrase-freeze-color: #9fc3ff;
+  --paraphrase-protected-bg: rgba(244, 67, 54, 0.18);
+  --paraphrase-protected-color: #ff9c8f;
+  --paraphrase-frozen-phrase-bg: rgba(62, 143, 76, 0.22);
+  --paraphrase-frozen-phrase-color: #9de5aa;
+  --paraphrase-duplicate-bg: rgba(255, 152, 0, 0.18);
+  --paraphrase-duplicate-color: #ffc98f;
+  --paraphrase-highlight-yellow-bg: rgba(249, 244, 226, 0.18);
+  --paraphrase-highlight-sentence-bg: rgba(255, 227, 173, 0.18);
+  --paraphrase-active-sentence-bg: rgba(33, 150, 243, 0.22);
+  --paraphrase-sentence-hover-bg: rgba(33, 150, 243, 0.12);
+  --paraphrase-change-low: #4b5563;
+  --paraphrase-change-medium: #fbbf24;
+  --paraphrase-change-high: #34d399;
+  --paraphrase-badge-bg: #374151;
+  --paraphrase-badge-color: #9ca3af;
+  --paraphrase-unchanged-bg: rgba(156, 163, 175, 0.12);
+  --paraphrase-changed-bg: rgba(52, 211, 153, 0.12);
+}
+
+.ProseMirror {
+  margin: 0; /* Remove margin from editor */
+  outline: none;
+  min-height: 150px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Remove margins from all paragraph elements */
+.ProseMirror p {
+  margin: 0;
+  margin-bottom: 1.5em !important;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+/* Remove margins from headings */
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin: 0;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+/* Remove margins from lists */
+.ProseMirror ul,
+.ProseMirror ol {
+  margin: 0;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  padding-left: 1.5rem; /* Keep some padding for list indentation */
+}
+
+/* Remove margins from list items */
+.ProseMirror li {
+  margin: 0;
+}
+
+/* Remove margins from blockquotes */
+.ProseMirror blockquote {
+  margin: 0;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  border-left: 2px solid #ccc;
+  padding-left: 1rem;
+}
+
+/* Placeholder style */
+.ProseMirror p.is-empty::before {
+  float: left;
+  height: 0;
+  pointer-events: none;
+  content: attr(data-placeholder);
+  color: #aaa;
+}
+
+/* Style for words that exceed the limit */
+.word-limit-exceeded {
+  opacity: 0.6;
+  color: gray;
+}
+
+/* Existing word styles */
+.frozen-word,
+.frozen-word[data-frozen-phrase="true"] {
+  border-radius: 3px;
+  background-color: var(--paraphrase-freeze-bg);
+  padding: 1px 2px;
+  color: var(--paraphrase-freeze-color);
+  text-decoration: none;
+}
+
+.protected-word {
+  border-radius: 3px;
+  background-color: var(--paraphrase-protected-bg);
+  padding: 1px 2px;
+  color: var(--paraphrase-protected-color);
+  text-decoration: none;
+}
+
+/* New phrase styles */
+.frozen-phrase {
+  border-radius: 3px;
+  background-color: var(--paraphrase-frozen-phrase-bg);
+  padding: 1px 2px;
+  color: var(--paraphrase-frozen-phrase-color);
+  text-decoration: none;
+}
+
+/* editor.css */
+.duplicate-sentence {
+  background-color: var(--paraphrase-duplicate-bg);
+  color: var(--paraphrase-duplicate-color);
+}
+
+.sentence-span.active-sentence {
+  transition: background-color 0.2s ease;
+  background-color: var(--paraphrase-highlight-sentence-bg);
+}
+
+/* New style for yellow highlight */
+.yellow-highlight {
+  background-color: var(
+    --paraphrase-highlight-yellow-bg
+  ); /*Light background color*/
+}
+
+/* For highlighting sentences */
+.highlighted-sentence {
+  transition: background-color 0.2s ease;
+  border-radius: 4px;
+  background-color: var(--paraphrase-highlight-sentence-bg) !important;
+  padding: 2px 0;
+}
+
+.active-sentence {
+  border-radius: 4px;
+  background-color: var(--paraphrase-active-sentence-bg);
+}
+
+/* ============================================================
+   Chunked Sentence Highlights - UI/UX Improvements
+   Replaces continuous underlines with subtle background blocks
+   ============================================================ */
+
+/* Base sentence styling - subtle card-like appearance */
+.sentence-span {
+  display: inline;
+  position: relative;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: 1px 0;
+}
+
+/* Sentence hover state - show interactive affordance */
+.sentence-span:hover {
+  background-color: var(--paraphrase-sentence-hover-bg, rgba(33, 150, 243, 0.08));
+  cursor: pointer;
+}
+
+/* Show underline only on hover to reduce visual noise */
+.sentence-span:hover .word-span[data-structural-change="true"] {
+  text-decoration: underline;
+  text-decoration-color: #28a745;
+  text-decoration-thickness: 2px;
+}
+
+/* Default: no underline, use subtle styling instead */
+.word-span[data-structural-change="true"] {
+  text-decoration: none;
+}
+
+/* Sentence change intensity indicators */
+.sentence-span[data-change-level="low"] {
+  border-left: 3px solid transparent;
+}
+
+.sentence-span[data-change-level="medium"] {
+  border-left: 3px solid var(--paraphrase-change-medium, #ffc107);
+}
+
+.sentence-span[data-change-level="high"] {
+  border-left: 3px solid var(--paraphrase-change-high, #28a745);
+}
+
+/* Sentence index badge for alignment feedback */
+.sentence-span::before {
+  content: attr(data-sentence-badge);
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--paraphrase-badge-color, #6b7280);
+  background-color: var(--paraphrase-badge-bg, #f3f4f6);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sentence-span:hover::before {
+  opacity: 1;
+}
+
+/* Dark mode adjustments for sentence styling */
+.dark .sentence-span:hover {
+  background-color: rgba(33, 150, 243, 0.15);
+}
+
+.dark .sentence-span::before {
+  background-color: #374151;
+  color: #9ca3af;
+}
+
+/* Increased spacing for card-like appearance */
+.ProseMirror .sentence-span + .sentence-span {
+  margin-left: 2px;
+}
+
+/* ============================================================
+   Improved Visual Density - Card-like Sentence Appearance
+   ============================================================ */
+
+/* Increased line height for better readability */
+.ProseMirror p {
+  line-height: 1.8;
+}
+
+/* Sentence toolbar container - appears on hover */
+.sentence-toolbar {
+  position: absolute;
+  top: -32px;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--paraphrase-toolbar-bg, #ffffff);
+  border: 1px solid var(--paraphrase-toolbar-border, #e5e7eb);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+
+.sentence-span:hover .sentence-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dark .sentence-toolbar {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Toolbar button styling */
+.sentence-toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--paraphrase-toolbar-icon, #6b7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sentence-toolbar-btn:hover {
+  background: var(--paraphrase-toolbar-btn-hover, #f3f4f6);
+  color: var(--paraphrase-toolbar-icon-hover, #111827);
+}
+
+.dark .sentence-toolbar-btn:hover {
+  background: #374151;
+  color: #f9fafb;
+}
+
+/* Color legend for change visibility */
+.change-legend {
+  display: flex;
+  gap: 16px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--paraphrase-legend-color, #6b7280);
+  background: var(--paraphrase-legend-bg, #f9fafb);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.change-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.change-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.change-legend-dot.low {
+  background: var(--paraphrase-change-low);
+}
+
+.change-legend-dot.medium {
+  background: var(--paraphrase-change-medium);
+}
+
+.change-legend-dot.high {
+  background: var(--paraphrase-change-high);
+}
+
+.dark .change-legend {
+  background: #1f2937;
+  color: #9ca3af;
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Shothik AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.7; color: #333; background: #f8f9fa; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; background: #fff; min-height: 100vh; }
+        h1 { color: #1a1a2e; margin-bottom: 10px; font-size: 2rem; }
+        .updated { color: #666; margin-bottom: 30px; font-size: 0.9rem; }
+        h2 { color: #1a1a2e; margin: 30px 0 15px; font-size: 1.3rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }
+        h3 { color: #1a1a2e; margin: 20px 0 10px; font-size: 1.1rem; }
+        p, li { margin-bottom: 12px; }
+        ul, ol { padding-left: 25px; }
+        .highlight { background: #f0f7ff; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #0066cc; }
+        .warning { background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107; }
+        .meta-section { background: #e3f2fd; padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #90caf9; }
+        .meta-section h3 { margin-top: 0; color: #1565c0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #f5f5f5; }
+        a { color: #0066cc; }
+        .footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last Updated: December 19, 2025</p>
+
+        <p>Shothik AI ("we", "our", or "us") operates a campaign management platform for marketing agencies and businesses. This Privacy Policy explains how we collect, use, and protect your information.</p>
+
+        <h2>1. Information We Collect</h2>
+        
+        <h3>Account Information</h3>
+        <ul>
+            <li>Email address (for login and notifications)</li>
+            <li>Password (hashed using bcrypt, never stored in plain text)</li>
+            <li>Organization/agency name</li>
+        </ul>
+
+        <div class="meta-section">
+            <h3>Facebook/Meta Data We Process</h3>
+            <p><strong>When you explicitly connect your Facebook Business Manager</strong>, we access the following data through Meta's official APIs:</p>
+            
+            <table>
+                <tr>
+                    <th>Data Type</th>
+                    <th>Specific Fields</th>
+                    <th>Why We Need It</th>
+                    <th>Retention</th>
+                </tr>
+                <tr>
+                    <td>Ad Account Info</td>
+                    <td>Account ID, name, currency, timezone</td>
+                    <td>Display accounts in dashboard</td>
+                    <td>Until disconnected</td>
+                </tr>
+                <tr>
+                    <td>Campaigns</td>
+                    <td>ID, name, status, objective, budget</td>
+                    <td>Show campaign list and status</td>
+                    <td>90 days</td>
+                </tr>
+                <tr>
+                    <td>Ad Sets</td>
+                    <td>ID, name, status, targeting summary, bid</td>
+                    <td>Display ad set configuration</td>
+                    <td>90 days</td>
+                </tr>
+                <tr>
+                    <td>Ads</td>
+                    <td>ID, name, status, creative preview</td>
+                    <td>Show ad details</td>
+                    <td>90 days</td>
+                </tr>
+                <tr>
+                    <td>Performance Metrics</td>
+                    <td>Impressions, clicks, spend, conversions, CTR, CPC</td>
+                    <td>Analytics and optimization recommendations</td>
+                    <td>90 days</td>
+                </tr>
+            </table>
+
+            <p><strong>Important:</strong> We only access this data <strong>after you explicitly authorize</strong> the connection via Facebook's OAuth flow. We never access data without your consent.</p>
+        </div>
+
+        <div class="highlight">
+            <strong>We DO NOT access or store:</strong>
+            <ul>
+                <li>Personal profiles of Facebook users</li>
+                <li>Individual user data from your ad audiences</li>
+                <li>Messenger conversations or inbox content</li>
+                <li>Comments, likes, or social interactions</li>
+                <li>Any personally identifiable information about people who view your ads</li>
+                <li>Facebook Pixel data or website visitor information</li>
+            </ul>
+        </div>
+
+        <h2>2. How We Use Your Information</h2>
+        <table>
+            <tr>
+                <th>Data Type</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>Authentication, account notifications, support communications</td>
+            </tr>
+            <tr>
+                <td>Campaign Data</td>
+                <td>Display in dashboard, performance analysis, local currency conversion</td>
+            </tr>
+            <tr>
+                <td>Performance Metrics</td>
+                <td>AI optimization recommendations, trend analysis, reporting</td>
+            </tr>
+            <tr>
+                <td>OAuth Tokens</td>
+                <td>Securely access your connected accounts (encrypted at rest)</td>
+            </tr>
+        </table>
+
+        <h2>3. Data Storage and Security</h2>
+        <ul>
+            <li><strong>Encryption:</strong> OAuth access tokens are encrypted using AES-256-GCM before storage</li>
+            <li><strong>Transport:</strong> All data transmitted over HTTPS/TLS 1.3</li>
+            <li><strong>Access Control:</strong> Database access restricted to authorized services only</li>
+            <li><strong>Monitoring:</strong> Regular security audits and access logging</li>
+            <li><strong>Infrastructure:</strong> Hosted on secure cloud infrastructure with SOC 2 compliance</li>
+        </ul>
+
+        <h2>4. Data Retention</h2>
+        <table>
+            <tr>
+                <th>Data Type</th>
+                <th>Retention Period</th>
+                <th>Deletion Trigger</th>
+            </tr>
+            <tr>
+                <td>Account Information</td>
+                <td>Until account deletion</td>
+                <td>User requests deletion or 7 days after deletion request</td>
+            </tr>
+            <tr>
+                <td>Campaign/Performance Data</td>
+                <td>90 days rolling window</td>
+                <td>Automatic purge after 90 days or upon account disconnect</td>
+            </tr>
+            <tr>
+                <td>OAuth Tokens</td>
+                <td>Until disconnected</td>
+                <td>Immediate revocation upon disconnect</td>
+            </tr>
+            <tr>
+                <td>Optimization Logs</td>
+                <td>90 days</td>
+                <td>Automatic purge or upon account deletion</td>
+            </tr>
+        </table>
+
+        <h2>5. Data Sharing</h2>
+        <p><strong>We do not sell, rent, or trade your data.</strong></p>
+        <p>We only share data with:</p>
+        <ul>
+            <li><strong>Cloud Infrastructure Providers:</strong> For data storage and processing (data remains encrypted)</li>
+            <li><strong>No Third-Party Analytics:</strong> We do not share your advertising data with any analytics or marketing platforms</li>
+            <li><strong>Legal Requirements:</strong> Only if required by law, court order, or valid legal process</li>
+        </ul>
+
+        <h2>6. Your Rights</h2>
+        <p>You have the right to:</p>
+        <ul>
+            <li><strong>Access:</strong> Request a copy of all data we hold about you</li>
+            <li><strong>Correction:</strong> Update inaccurate information</li>
+            <li><strong>Deletion:</strong> Delete your account and all associated data</li>
+            <li><strong>Disconnect:</strong> Revoke Facebook access at any time</li>
+            <li><strong>Export:</strong> Request your data in a portable format</li>
+        </ul>
+
+        <h2>7. How to Delete Your Data</h2>
+        <p>You have multiple options to delete your data:</p>
+        
+        <h3>Option A: Automatic Deletion (via Facebook)</h3>
+        <p>When you remove Shothik AI from your Facebook Business Integrations, we automatically receive a deletion request and remove all your synced advertising data within 24 hours.</p>
+        
+        <h3>Option B: Manual Deletion (via Shothik AI)</h3>
+        <ol>
+            <li>Go to Settings > Connected Accounts > Click "Disconnect" to remove a specific account</li>
+            <li>Go to Settings > Account > Delete Account to remove everything</li>
+        </ol>
+        
+        <h3>Option C: Email Request</h3>
+        <p>Email <a href="mailto:privacy@shothik.ai">privacy@shothik.ai</a> with the subject "Data Deletion Request" and we will process your request within 48 hours.</p>
+        
+        <p>For detailed instructions, see our <a href="/data-deletion">Data Deletion Instructions</a> page.</p>
+
+        <h2>8. Facebook Platform Compliance</h2>
+        <p>Our use of information received from Facebook APIs adheres to:</p>
+        <ul>
+            <li><a href="https://developers.facebook.com/terms/" target="_blank">Meta Platform Terms</a></li>
+            <li><a href="https://developers.facebook.com/devpolicy/" target="_blank">Meta Developer Policies</a></li>
+            <li><a href="https://developers.facebook.com/docs/development/data-security/" target="_blank">Meta Data Security Requirements</a></li>
+        </ul>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this policy periodically. We will notify you of significant changes via:</p>
+        <ul>
+            <li>Email notification to your registered address</li>
+            <li>In-app notification banner</li>
+            <li>Updated "Last Updated" date on this page</li>
+        </ul>
+
+        <h2>10. Contact Us</h2>
+        <p>For privacy questions, data requests, or concerns:</p>
+        <ul>
+            <li>Email: <a href="mailto:privacy@shothik.ai">privacy@shothik.ai</a></li>
+            <li>Response time: Within 48 hours</li>
+        </ul>
+
+        <div class="footer">
+            <p>&copy; 2025 Shothik AI. All rights reserved.</p>
+            <p><a href="/terms-of-service">Terms of Service</a> | <a href="/data-deletion">Data Deletion</a></p>
+        </div>
+    </div>
+</body>
+</html>
