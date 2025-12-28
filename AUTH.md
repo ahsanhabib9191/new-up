@@ -414,8 +414,8 @@ The local handlers are designed to **never crash**:
 To enable data persistence in development, set `MONGODB_URI`:
 
 ```bash
-# Format: mongodb+srv://user:password@cluster.mongodb.net/database
-MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/shothik-dev
+# Format: mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@YOUR_CLUSTER.mongodb.net/database
+MONGODB_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@YOUR_CLUSTER.mongodb.net/YOUR_DATABASE
 ```
 
 If `MONGODB_URI` is missing or invalid, the handlers return empty data instead of failing.
